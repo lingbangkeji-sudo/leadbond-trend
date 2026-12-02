@@ -28,7 +28,7 @@ python3 scripts/trending.py --period weekly
 
 ## 如果用户想安装搜索到的 Skill
 
-在项目的实际分支中核对目标目录：有 `SKILL.md`、有效的 `name` 和 `description`，且说明适用于 Codex 或通用 Agent Skills。一个仓库有多个技能时列出相关子目录。对确认可用的结果，给出技能名、包含该文件的 GitHub 目录链接，以及替换好真实链接的复制指令：
+在项目的实际分支中核对目标目录：有 `SKILL.md`、有效的 `name` 和 `description`，且说明适用于 Codex 或通用 Agent Skills。读作者的安装说明，确认安装所需的脚本和资源都随该目录提供。若技能引用目录外文件或需要专用安装程序，给出作者针对 Codex 的安装方法、必要条件和原文链接。一个仓库有多个技能时列出相关子目录。对可独立安装的技能目录，给出技能名、GitHub 目录链接，以及替换好真实链接的复制指令：
 
 ```text
 $skill-installer 请安装这个 Skill：<实际技能目录的 GitHub 链接>
