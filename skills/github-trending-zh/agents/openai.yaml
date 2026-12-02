@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub 热榜中文搜索"
+  short_description: "读懂 GitHub 日周月热榜，用中文自定义需求筛选项目并查看原排名"
+  default_prompt: "请用 $github-trending-zh 查看今天的 GitHub 热榜，给我中英对照和官方原排名。"
