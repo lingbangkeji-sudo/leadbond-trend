@@ -4,9 +4,15 @@
 
 ## 安装到 Codex
 
+在 Codex 对话框发送下面这条指令，即可从[公开技能目录](https://github.com/lingbangkeji-sudo/github-trending-zh-skill/tree/main/skills/github-trending-zh)安装：
+
+```text
+$skill-installer 请安装 https://github.com/lingbangkeji-sudo/github-trending-zh-skill/tree/main/skills/github-trending-zh
+```
+
 ### 朋友发来 ZIP
 
-把 `github-trending-zh.zip` 附到 Codex 桌面版或提供电脑上的 ZIP 路径，发送：
+把朋友发来的 `github-trending-zh.zip` 附到 Codex 桌面版或提供电脑上的 ZIP 路径，发送下面这句话。也可以从[发布页下载 Skill 安装包](https://github.com/lingbangkeji-sudo/github-trending-zh-skill/releases/latest/download/github-trending-zh.zip)。
 
 > 请将这个 ZIP 里的 github-trending-zh 安装到我的个人 Skills 目录。安装后检查 github-trending-zh/SKILL.md 和 scripts/trending.py 是否都在。如果已有同名 Skill，请先告诉我。
 
@@ -15,21 +21,6 @@
 ```text
 $github-trending-zh 帮我用中文看本周热榜前五名，保留原排名和链接。
 ```
-
-### 从公开仓库安装
-
-1. 在 GitHub 上打开本仓库里的 `skills/github-trending-zh` 文件夹，复制浏览器地址栏里的链接。
-2. 在 Codex 对话框输入下面这句话，把最后的占位文字换成刚复制的链接。
-
-   ```text
-   $skill-installer 请安装这个 Skill：粘贴文件夹链接
-   ```
-
-3. 安装完成后，下一条消息就可以试用。
-
-   ```text
-   $github-trending-zh 看本周热榜，用中文介绍前五名，并保留原排名和 GitHub 链接。
-   ```
 
 ## 按自己的需求搜索
 
