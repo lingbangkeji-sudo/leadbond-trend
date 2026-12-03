@@ -4,7 +4,21 @@
 
 ## 安装到 Codex
 
-1. 在 GitHub 上打开本仓库的 [Skill 文件夹](./skills/github-trending-zh)，复制浏览器地址栏里的链接。
+### 朋友发来 ZIP
+
+把 `github-trending-zh.zip` 附到 Codex 桌面版或提供电脑上的 ZIP 路径，发送：
+
+> 请将这个 ZIP 里的 github-trending-zh 安装到我的个人 Skills 目录。安装后检查 github-trending-zh/SKILL.md 和 scripts/trending.py 是否都在。如果已有同名 Skill，请先告诉我。
+
+手动安装时，打开 ZIP，将里面的 `github-trending-zh` 文件夹复制到个人 Skills 目录。Windows 默认在 `%USERPROFILE%\.codex\skills`，macOS 和 Linux 默认在 `~/.codex/skills`。设置过 `CODEX_HOME` 的用户放在其 `skills` 子目录。解压完成后，`skills/github-trending-zh/SKILL.md` 应直接可见。安装后在下一条消息输入：
+
+```text
+$github-trending-zh 帮我用中文看本周热榜前五名，保留原排名和链接。
+```
+
+### 从公开仓库安装
+
+1. 在 GitHub 上打开本仓库里的 `skills/github-trending-zh` 文件夹，复制浏览器地址栏里的链接。
 2. 在 Codex 对话框输入下面这句话，把最后的占位文字换成刚复制的链接。
 
    ```text
@@ -26,7 +40,7 @@
 | 加入排除条件 | 本月有哪些记账工具？排除证券交易，注明哪些能在 Windows 上用。 |
 | 找可以安装的 Skill | 找适合做演示文稿的 Codex Skill。核实技能目录，并给我可复制的安装指令。 |
 
-每次抓取 GitHub 当前展示的榜单。结果保留各周期的原始名次。没有输入自定义需求时，直接展示原榜；给出需求后，才会显示「适合我的」匹配结果。搜索范围是[官方热榜](https://github.com/trending)，结果不足时会说明。
+每次调用时读取 GitHub 当前展示的榜单，并报告抓取时间。没有输入自定义需求时，直接展示原榜；给出需求后，才会显示「适合我的」匹配结果。若[官方热榜](https://github.com/trending)内没有匹配，助手会说明本次检索范围，提供一个可点的 GitHub 全站仓库搜索链接。你也可以直接说「继续查全站」。
 
 ## 搜到其他 Skill 后怎么装
 
