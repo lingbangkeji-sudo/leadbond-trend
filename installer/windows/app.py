@@ -205,7 +205,7 @@ class LeadBondDesktopApp(tk.Tk):
             fg="#cbd5e1",
             insertbackground="#22d3ee",
             relief="flat",
-            font=("Consolas", 9.5),
+            font=("Consolas", 10),
             height=11,
             wrap="word",
         )
@@ -257,7 +257,7 @@ class LeadBondDesktopApp(tk.Tk):
         target_var = tk.StringVar(value="lingbangkeji-sudo/leadbond-trend")
         tk.Entry(row, textvariable=target_var, bg="#0d172a", fg="#f1f5f9", insertbackground="#22d3ee", relief="flat").pack(side="left", fill="x", expand=True, ipady=4, padx=(0, 8))
 
-        out = tk.Text(win, bg="#08101e", fg="#cbd5e1", relief="flat", font=("Consolas", 9.5), wrap="word")
+        out = tk.Text(win, bg="#08101e", fg="#cbd5e1", relief="flat", font=("Consolas", 10), wrap="word")
         out.pack(fill="both", expand=True, padx=14, pady=(0, 14))
 
         def _run_inspect():
@@ -396,9 +396,28 @@ class LeadBondDesktopApp(tk.Tk):
 
 
 def main() -> int:
-    app = LeadBondDesktopApp()
-    app.mainloop()
-    return 0
+    try:
+        app = LeadBondDesktopApp()
+        app.mainloop()
+        return 0
+    except Exception as exc:
+        import traceback
+
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        log_path = DATA_DIR / "error.log"
+        log_path.write_text(traceback.format_exc(), encoding="utf-8")
+        try:
+            import ctypes
+
+            ctypes.windll.user32.MessageBoxW(
+                0,
+                f"领邦观潮启动遇到异常：\n{exc}\n\n详细日志已保存至：\n{log_path}",
+                "LeadBondTrend｜领邦观潮 启动错误",
+                0x10,
+            )
+        except Exception:
+            pass
+        return 1
 
 
 if __name__ == "__main__":
