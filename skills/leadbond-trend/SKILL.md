@@ -69,7 +69,7 @@ python3 scripts/hotlists.py --source tech --hn-feed show --limit 15
 
 ## 上榜 Skill 一键核验与安装
 
-遇到疑似 Codex / Agent Skill 的 GitHub 仓库时，优先运行核验脚本自动检查默认分支、`SKILL.md` 的 YAML frontmatter（`name`、`description`）、目录内依赖脚本与是否存在 `../` 目录外引用：
+遇到疑似 Codex / Agent Skill 的 GitHub 仓库时，优先运行核验脚本自动检查默认分支、`SKILL.md` 的 YAML frontmatter（`name`、`description`）、目录内依赖脚本与是否存在上级目录外引用：
 
 ```shell
 python3 scripts/inspect_skill.py owner/repo

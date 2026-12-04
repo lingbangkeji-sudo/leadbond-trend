@@ -14,6 +14,19 @@ Hotlist | Trend Telemetry | Cross-Platform Resonance | Skill | Lingbang Tech
 | **趋势变化对比与全中文科技大屏** | `--save` / `--diff` 自动追踪新上榜、排名上升、下降与下榜；支持全中文界面、每图配套「读图指引」与顶部「本期观潮中文导读」；`--auto-zh` 自动汉化外文标题与简介（离线自动降级为中文领域速览），也支持 `--annotations zh.json` 注入精编中文解读；一键输出 Mermaid 报告或零 CDN 依赖交互式 HTML 态势大屏。 |
 | **GitHub Skill 一键体检** | `scripts/inspect_skill.py` 自动检查目标仓库默认分支、`SKILL.md` Frontmatter、目录内文件与目录外引用，直接生成已核实的 `$skill-installer` 安装指令。 |
 
+## Windows 电脑版一键安装（桌面控制台 + 自动同步 AI Skill）
+
+适合希望直接双击使用的 Windows 10/11 用户（无需配置环境、无需管理员权限）：
+
+1. 下载 [Windows 电脑版一键安装包（LeadBondTrend-Windows-Setup.zip）](https://github.com/lingbangkeji-sudo/leadbond-trend/releases/latest/download/LeadBondTrend-Windows-Setup.zip)。
+2. 完整解压后，双击 **`双击安装-领邦观潮.bat`**。
+3. 安装程序会自动完成：
+   - 检测 Python 3.9+（未安装时支持通过 Windows 内置 `winget` 一键自动安装）；
+   - 部署桌面控制台与极速出图工具到 `%LOCALAPPDATA%\LeadBondTrend`；
+   - 自动同步 `leadbond-trend` Skill 到本机 Codex（以及已检测到的 Antigravity / Claude Code）Skills 目录；
+   - 在 **桌面** 与 **开始菜单** 生成「领邦观潮」快捷方式（支持一键卸载）。
+4. 日常双击桌面「领邦观潮」，点击「开始观潮并打开全中文态势大屏」，自动采集 8 大热榜、自动汉化外文条目，并自动对比上次快照生成排名跃迁图表。
+
 ## 安装到 Codex / Agent Skills
 
 把下面这句话发给 Codex：
