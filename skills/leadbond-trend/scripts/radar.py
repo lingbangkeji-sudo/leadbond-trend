@@ -25,6 +25,7 @@ def _load_sibling(name: str, filename: str):
 common = _load_sibling("leadbond_common", "common.py")
 trending = _load_sibling("leadbond_trending", "trending.py")
 hotlists = _load_sibling("leadbond_hotlists", "hotlists.py")
+localize = _load_sibling("leadbond_localize", "localize.py")
 
 ALL_SOURCES = ("github", *hotlists.SOURCE_META.keys())
 
@@ -37,7 +38,7 @@ RADAR_PRESETS = {
 }
 
 SOURCE_DISPLAY = {
-    "github": {"name": "GitHub Trending", "category": "code", "metric_label": "stars"},
+    "github": {"name": "GitHub 开源热榜", "category": "code", "metric_label": "星标"},
     **{k: {"name": v["name"], "category": v["category"], "metric_label": v["metric_label"]} for k, v in hotlists.SOURCE_META.items()},
 }
 
@@ -169,9 +170,9 @@ def _normalize_github_source(raw: dict, periods: list[str], limit: int) -> dict:
             "author": owner,
             "published_at": None,
             "primary_metric": repo.get("stars"),
-            "primary_metric_label": "stars",
+            "primary_metric_label": "星标",
             "secondary_metric": stars_gained,
-            "secondary_metric_label": f"stars/{primary_period}",
+            "secondary_metric_label": f"新增星标/{localize.PERIOD_ZH.get(primary_period, primary_period)}",
             "metrics": metrics,
             "rankings": rankings,
         }
@@ -182,9 +183,9 @@ def _normalize_github_source(raw: dict, periods: list[str], limit: int) -> dict:
     first_url = period_meta.get(primary_period, {}).get("source_url") or trending.board_url(primary_period)
     result = {
         "source_id": "github",
-        "source_name": "GitHub Trending",
+        "source_name": "GitHub 开源热榜",
         "category": "code",
-        "metric_label": "stars",
+        "metric_label": "星标",
         "source_url": first_url,
         "board_url": first_url,
         "fetched_at": fetched_times[0] if fetched_times else None,
@@ -209,13 +210,13 @@ def _entry_key_for_hotlist(source_id: str, row: dict) -> str:
 
 def _primary_metric_for_hotlist(source_id: str, row: dict) -> tuple[int | None, str]:
     mapping = {
-        "hackernews": ("score", "points"),
-        "baidu": ("hot_score", "热度值"),
-        "v2ex": ("replies", "回复数"),
-        "huggingface": ("upvotes", "upvotes"),
-        "lobsters": ("score", "score"),
-        "juejin": ("hot_rank", "热度值"),
-        "toutiao": ("hot_score", "热度值"),
+        "hackernews": ("score", "得分"),
+        "baidu": ("hot_score", "热度"),
+        "v2ex": ("replies", "回复"),
+        "huggingface": ("upvotes", "赞同"),
+        "lobsters": ("score", "得分"),
+        "juejin": ("hot_rank", "热度"),
+        "toutiao": ("hot_score", "热度"),
     }
     field, label = mapping.get(source_id, ("score", "热度"))
     val = row.get(field)
@@ -695,6 +696,8 @@ def main() -> int:
     cli.add_argument("--from-file", default=None, help="离线加载已有快照 JSON（跳过网络请求，配合 --diff/--html/--format 使用）")
     cli.add_argument("--format", choices=["json", "markdown"], default="json", help="标准输出格式：json 或 markdown")
     cli.add_argument("--html", default=None, help="生成零依赖科技感交互式 HTML 态势大屏到指定路径")
+    cli.add_argument("--auto-zh", action="store_true", help="自动联网翻译外文标题与简介为简体中文（离线自动降级为中文速览，不阻塞）")
+    cli.add_argument("--annotations", default=None, help="可选：注入外部/AI 编写的中文释义与导读 JSON 文件")
     args = cli.parse_args()
 
     if not 1 <= args.limit <= 50:
@@ -737,6 +740,15 @@ def main() -> int:
             hn_feed=args.hn_feed,
             previous_snapshot=previous_snapshot,
         )
+
+    annotations = None
+    if args.annotations:
+        ann_path = Path(args.annotations)
+        if not ann_path.is_file():
+            cli.error(f"找不到中文注释文件：{args.annotations}")
+        annotations = json.loads(ann_path.read_text(encoding="utf-8"))
+
+    localize.localize_payload(result, auto_translate=args.auto_zh, annotations=annotations)
 
     if args.save:
         save_path = Path(args.save)

@@ -22,6 +22,7 @@ common = _load("common")
 trending = _load("trending")
 hotlists = _load("hotlists")
 radar = _load("radar")
+localize = _load("localize")
 visualize = _load("visualize")
 inspect_skill = _load("inspect_skill")
 
@@ -259,12 +260,60 @@ class TestRadarAndVisualize(unittest.TestCase):
         self.assertIn("flowchart LR", md)
         self.assertIn("▲ +4", md)
 
-        # HTML output includes inline SVG charts and escapes </script> safely
+        # HTML output includes inline SVG charts, Chinese reading guides, and escapes </script> safely
         html_doc = visualize.render_html(curr)
         self.assertIn("<!DOCTYPE html>", html_doc)
-        self.assertIn("RANK VELOCITY", html_doc)
-        self.assertIn("CROSS-PLATFORM RESONANCE NETWORK", html_doc)
+        self.assertIn("排名跃迁斜率轨迹图", html_doc)
+        self.assertIn("跨平台话题共振星图", html_doc)
+        self.assertIn("本期观潮导读", html_doc)
+        self.assertIn("读图指引", html_doc)
         self.assertNotIn("<script>alert(1)</script>", html_doc)
+
+
+class TestLocalize(unittest.TestCase):
+    def test_chinese_detection_fallback_and_annotations(self):
+        self.assertTrue(localize.is_mostly_chinese("微信明确：禁止账号多开"))
+        self.assertFalse(localize.is_mostly_chinese("Keeping HTTPS Connections Safe in Chrome"))
+
+        summary = localize.build_fallback_summary_zh(
+            "github",
+            {
+                "title": "acme/Claude-BugHunter",
+                "description": "Automated security vulnerability scanner",
+                "language": "Python",
+                "primary_metric": 12500,
+                "primary_metric_label": "星标",
+                "rankings": [{"period": "daily", "rank": 1, "stars_gained": 420}],
+            },
+        )
+        self.assertIn("GitHub 开源项目", summary)
+        self.assertIn("Python", summary)
+        self.assertIn("Claude", summary)
+
+        payload = {
+            "status": "ok",
+            "sources": {
+                "hackernews": {
+                    "source_id": "hackernews",
+                    "source_name": "Hacker News",
+                    "status": "ok",
+                    "entries": [
+                        {"entry_key": "hackernews:1", "rank": 1, "title": "Rust Kernel Guide", "url": "https://example.com", "primary_metric": 99}
+                    ],
+                }
+            },
+            "overlaps": [],
+        }
+        localize.localize_payload(
+            payload,
+            annotations={
+                "briefing_zh": "定制中文总评",
+                "entries": {"hackernews:1": {"title_zh": "Rust 内核指南", "summary_zh": "深入讲解 Rust 编写内核模块"}},
+            },
+        )
+        self.assertEqual(payload["briefing_zh"], "定制中文总评")
+        self.assertEqual(payload["sources"]["hackernews"]["source_name"], "Hacker News 极客榜")
+        self.assertEqual(payload["sources"]["hackernews"]["entries"][0]["title_zh"], "Rust 内核指南")
 
 
 class TestInspectSkill(unittest.TestCase):

@@ -24,11 +24,11 @@ common = _load_common()
 
 HN_API = "https://hacker-news.firebaseio.com/v0"
 HN_FEEDS = {
-    "top": ("topstories.json", "https://news.ycombinator.com/news", "Hacker News Top"),
-    "best": ("beststories.json", "https://news.ycombinator.com/best", "Hacker News Best"),
-    "new": ("newstories.json", "https://news.ycombinator.com/newest", "Hacker News New"),
-    "show": ("showstories.json", "https://news.ycombinator.com/show", "Show HN"),
-    "ask": ("askstories.json", "https://news.ycombinator.com/ask", "Ask HN"),
+    "top": ("topstories.json", "https://news.ycombinator.com/news", "Hacker News 极客榜"),
+    "best": ("beststories.json", "https://news.ycombinator.com/best", "Hacker News 精选榜"),
+    "new": ("newstories.json", "https://news.ycombinator.com/newest", "Hacker News 最新榜"),
+    "show": ("showstories.json", "https://news.ycombinator.com/show", "Hacker News 作品秀"),
+    "ask": ("askstories.json", "https://news.ycombinator.com/ask", "Hacker News 问答榜"),
 }
 
 BAIDU_URL = "https://top.baidu.com/board?tab=realtime"
@@ -42,53 +42,53 @@ BAIDU_TAG_MAP = {"1": "新", "2": "热", "3": "热", "4": "沸", "5": "爆"}
 
 SOURCE_META = {
     "hackernews": {
-        "name": "Hacker News",
+        "name": "Hacker News 极客榜",
         "category": "tech",
         "source_url": HN_API + "/topstories.json",
         "board_url": "https://news.ycombinator.com/news",
-        "metric_label": "points",
+        "metric_label": "得分",
     },
     "baidu": {
-        "name": "百度热搜",
+        "name": "百度实时热搜",
         "category": "cn",
         "source_url": BAIDU_URL,
         "board_url": BAIDU_URL,
-        "metric_label": "热度值",
+        "metric_label": "热度",
     },
     "v2ex": {
-        "name": "V2EX 热门",
+        "name": "V2EX 热门讨论",
         "category": "tech",
         "source_url": V2EX_URL,
         "board_url": "https://www.v2ex.com/?tab=hot",
-        "metric_label": "回复数",
+        "metric_label": "回复",
     },
     "huggingface": {
-        "name": "Hugging Face Papers",
+        "name": "Hugging Face AI论文",
         "category": "ai",
         "source_url": HF_URL,
         "board_url": "https://huggingface.co/papers",
-        "metric_label": "upvotes",
+        "metric_label": "赞同",
     },
     "lobsters": {
-        "name": "Lobsters",
+        "name": "Lobsters 极客社区",
         "category": "tech",
         "source_url": LOBSTERS_URL,
         "board_url": "https://lobste.rs/",
-        "metric_label": "score",
+        "metric_label": "得分",
     },
     "juejin": {
-        "name": "掘金热榜",
+        "name": "掘金技术热榜",
         "category": "tech",
         "source_url": JUEJIN_URL,
         "board_url": "https://juejin.cn/hot/articles",
-        "metric_label": "热度值",
+        "metric_label": "热度",
     },
     "toutiao": {
         "name": "今日头条热榜",
         "category": "cn",
         "source_url": TOUTIAO_URL,
         "board_url": "https://www.toutiao.com/",
-        "metric_label": "热度值",
+        "metric_label": "热度",
     },
 }
 

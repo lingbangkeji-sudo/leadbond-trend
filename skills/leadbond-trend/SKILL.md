@@ -18,8 +18,8 @@ description: 领邦观潮多平台热点态势雷达。并行读取 GitHub Trend
 ```shell
 # 统一多平台观潮雷达（推荐主入口）
 python3 scripts/radar.py --source default --period daily --limit 10
-python3 scripts/radar.py --source all --limit 15 --format markdown
-python3 scripts/radar.py --source ai --period all --html report.html
+python3 scripts/radar.py --source all --limit 15 --auto-zh --format markdown
+python3 scripts/radar.py --source ai --period all --auto-zh --html report.html
 
 # 专项脚本（向后兼容）
 python3 scripts/trending.py --period all --language python --min-stars 200
@@ -52,13 +52,16 @@ python3 scripts/hotlists.py --source tech --hn-feed show --limit 15
 - **历史快照与趋势 Diff**：
   ```shell
   python3 scripts/radar.py --source all --save snap_prev.json
-  python3 scripts/radar.py --source all --diff snap_prev.json --html diff_deck.html
+  python3 scripts/radar.py --source all --diff snap_prev.json --auto-zh --html diff_deck.html
   ```
   `--diff` 自动计算各平台的 **新上榜（NEW）**、**排名飙升（▲ +Δ）**、**排名下滑（▼ -Δ）**、**持平**、**已下榜（DROP）** 与热度增量。
+- **全中文汉化与读图解释**：
+  - 所有报告与 HTML 大屏均采用全中文界面，并为每张图表内置「读图指引」与顶部「本期观潮中文导读」。
+  - 生成面向中文用户的报告或 HTML 大屏时，建议加上 `--auto-zh` 自动将外文标题与简介汉化（离线或接口超时会自动降级为基于领域词典的结构化中文速览，绝不阻塞）；如需更精准的深度解读，也可先生成包含 `briefing_zh`、`entries.{entry_key}.{title_zh, summary_zh}`、`overlaps.{topic}` 的 JSON 文件，通过 `--annotations zh.json` 注入大屏，确保外文条目“中文释义优先、原文保留溯源”。
 - **对比与变化类图表呈现**：
   - 凡涉及 **排名变化（Diff）、多周期对比（GitHub 日/周/月）、多平台共振或生态语言分布**，务必通过图表直观体现：
     - 在对话或文档中，直接采用 `--format markdown` 生成的 Mermaid 柱图（`xychart-beta`）、跨平台共振关系图（`flowchart LR`）与 Unicode 涨跌/占比进度条；
-    - 需要深度交互分析或汇报展示时，使用 `--html <输出路径.html>`（或独立调用 `scripts/visualize.py --input <快照.json> --html <输出路径.html>`）生成零外部依赖、离线可开的 **深海黑曜石科技感态势大屏**（含双轴排名跃迁斜率图、双向涨跌幅柱图、换血率堆叠图、跨源共振星图及全量信号交互检索矩阵）。
+    - 需要深度交互分析或汇报展示时，使用 `--html <输出路径.html>`（或独立调用 `scripts/visualize.py --input <快照.json> --auto-zh --html <输出路径.html>`）生成零外部依赖、离线可开的 **全中文深海黑曜石科技感态势大屏**（含双轴排名跃迁斜率图、双向涨跌幅柱图、换血率堆叠图、跨源共振星图及双语全量信号检索矩阵）。
 
 ## 交付话题摘要
 

@@ -11,7 +11,7 @@ Hotlist | Trend Telemetry | Cross-Platform Resonance | Skill | Lingbang Tech
 | **8 大公开信源并行采集** | GitHub Trending（日/周/月 + 编程语言/自然语言/星数阈值）、Hacker News（Top/Best/New/Show/Ask 5 板块）、百度热搜、V2EX 热门、Hugging Face Daily Papers、Lobsters、掘金热榜、今日头条热榜。 |
 | **精准检索与预设视角** | 支持预设 `--source default\|all\|tech\|ai\|cn` 或自定义逗号组合；全平台统一支持 `--term`、`--exclude`（排除优先）与 `--match-mode any\|all`。 |
 | **跨平台双语共振探测** | 内置中英双语科技实体对齐（如 `NVIDIA / 英伟达`、`LLM / 大模型`、`Agent / 智能体`），自动识别跨 2 个及以上平台的重合热点并计算共振指数。 |
-| **趋势变化对比与科技感图表** | `--save` / `--diff` 自动追踪新上榜（NEW）、飙升（▲+Δ）、下滑（▼-Δ）与下榜（DROP）；输出带 Mermaid / Unicode 图表的 Markdown 报告，或一键生成零 CDN 依赖的 **深海黑曜石 HUD 交互式 HTML 态势大屏**（双轴排名跃迁斜率图、双向涨跌幅柱图、换血率构成图、跨源共振星图）。 |
+| **趋势变化对比与全中文科技大屏** | `--save` / `--diff` 自动追踪新上榜、排名上升、下降与下榜；支持全中文界面、每图配套「读图指引」与顶部「本期观潮中文导读」；`--auto-zh` 自动汉化外文标题与简介（离线自动降级为中文领域速览），也支持 `--annotations zh.json` 注入精编中文解读；一键输出 Mermaid 报告或零 CDN 依赖交互式 HTML 态势大屏。 |
 | **GitHub Skill 一键体检** | `scripts/inspect_skill.py` 自动检查目标仓库默认分支、`SKILL.md` Frontmatter、目录内文件与目录外引用，直接生成已核实的 `$skill-installer` 安装指令。 |
 
 ## 安装到 Codex / Agent Skills
@@ -59,12 +59,12 @@ $skill-installer 请安装 https://github.com/lingbangkeji-sudo/leadbond-trend/t
 在 `skills/leadbond-trend` 目录下运行（Windows 可用 `py -3`）：
 
 ```shell
-# 1. 统一多平台采集 + 生成 Markdown 报告
-python3 scripts/radar.py --source all --limit 10 --format markdown
+# 1. 统一多平台采集 + 自动汉化 + 生成 Markdown 报告
+python3 scripts/radar.py --source all --limit 10 --auto-zh --format markdown
 
-# 2. 保存基线快照，稍后对比趋势变化并生成科技感 HTML 态势大屏
+# 2. 保存基线快照，稍后对比趋势变化并生成全中文科技感 HTML 态势大屏
 python3 scripts/radar.py --source all --save snap_t1.json
-python3 scripts/radar.py --source all --diff snap_t1.json --html trend_deck.html
+python3 scripts/radar.py --source all --diff snap_t1.json --auto-zh --html trend_deck.html
 
 # 3. 按编程语言、星数与 AND/OR 关键词精准筛选 GitHub 热榜
 python3 scripts/trending.py --period all --language rust --min-stars 300 --term ai --term agent --match-mode all
