@@ -1,4 +1,4 @@
 interface:
   display_name: "LeadBondTrend｜领邦观潮"
-  short_description: "采集多平台公开热榜，按主题检索热点，查看中文摘要、原始排名与来源"
-  default_prompt: "请用 $leadbond-trend 看看现在有哪些热点，按平台列出原名次、中文摘要和来源链接。"
+  short_description: "8大公开热榜并行采集、中英双语跨平台共振探测、历史趋势对比图表与 GitHub Skill 一键核验"
+  default_prompt: "请用 $leadbond-trend 扫描多平台热点，对比跨平台重合话题并附原名次、热度指标、中文摘要与来源链接。"
